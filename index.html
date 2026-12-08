@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Result Management</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">SR</span><div><b>EduResult</b><small>Management System</small></div></div>
+    <nav>
+      <a class="active" href="#dashboard">▦ &nbsp; Dashboard</a>
+      <a href="#students">♙ &nbsp; Students</a>
+      <a href="#add">＋ &nbsp; Add Student</a>
+      <a href="#results">▤ &nbsp; Results</a>
+    </nav>
+    <div class="side-note">Student Result<br>Management Portal</div>
+  </aside>
+  <main class="main">
+    <header><div><p class="eyebrow">ACADEMIC PORTAL</p><h1>Student Result Management</h1><p class="sub">Manage student records, marks and academic performance.</p></div><div class="admin">● <span>Admin</span></div></header>
+    <section id="dashboard" class="stats">
+      <article class="stat"><span>Total Students</span><strong id="totalStudents">0</strong><small>Registered students</small></article>
+      <article class="stat"><span>Passed</span><strong id="passedStudents">0</strong><small>Overall pass count</small></article>
+      <article class="stat"><span>Failed</span><strong id="failedStudents">0</strong><small>Needs improvement</small></article>
+      <article class="stat"><span>Pass Percentage</span><strong id="passRate">0%</strong><small>Overall performance</small></article>
+    </section>
+    <section id="add" class="panel">
+      <div class="section-heading"><div><h2>Add Student / Enter Marks</h2><p>Enter student details and subject-wise marks (0–100).</p></div><span class="badge">NEW RECORD</span></div>
+      <form id="studentForm">
+        <div class="form-grid">
+          <label>Student Name<input id="name" required placeholder="Enter full name"></label>
+          <label>Register Number<input id="regNo" required placeholder="e.g. 24CS001"></label>
+          <label>Department<input id="department" required placeholder="e.g. B.E CSE"></label>
+          <label>Year / Semester<input id="semester" required placeholder="e.g. II Year / IV Sem"></label>
+          <label>Subject 1<input class="mark" id="m1" type="number" min="0" max="100" required placeholder="0 - 100"></label>
+          <label>Subject 2<input class="mark" id="m2" type="number" min="0" max="100" required placeholder="0 - 100"></label>
+          <label>Subject 3<input class="mark" id="m3" type="number" min="0" max="100" required placeholder="0 - 100"></label>
+          <label>Subject 4<input class="mark" id="m4" type="number" min="0" max="100" required placeholder="0 - 100"></label>
+          <label>Subject 5<input class="mark" id="m5" type="number" min="0" max="100" required placeholder="0 - 100"></label>
+        </div>
+        <div class="form-actions"><button class="btn primary" type="submit">＋ Save Student Result</button><button class="btn light" type="reset">Clear Form</button></div>
+      </form>
+    </section>
+    <section id="students" class="panel">
+      <div class="section-heading"><div><h2>Student Records</h2><p>Search, review and manage student results.</p></div></div>
+      <div class="toolbar"><input id="search" placeholder="Search by name or register number..."><select id="filter"><option value="all">All results</option><option value="Pass">Passed</option><option value="Fail">Failed</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>Student</th><th>Register No.</th><th>Department</th><th>Total / 500</th><th>Percentage</th><th>Grade</th><th>Status</th><th>Action</th></tr></thead><tbody id="studentRows"><tr><td colspan="8" class="empty">No student records yet. Add a student above to get started.</td></tr></tbody></table></div>
+    </section>
+    <section id="results" class="panel results-panel"><h2>Result Calculation</h2><p>Each subject carries 100 marks. Minimum pass mark is 35 in every subject.</p><div class="legend"><span><i class="dot green"></i> Pass: 35 or above in all subjects</span><span><i class="dot red"></i> Fail: Below 35 in one or more subjects</span></div></section>
+    <footer>© 2026 EduResult · Student Result Management System</footer>
+  </main>
+  <script src="script.js"></script>
+</body></html>
